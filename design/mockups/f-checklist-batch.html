@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roll-Call Checklist Mockup</title>
+<style>
+  :root { --ink:#1d2433; --muted:#667085; --line:#e4e7ec; --paid:#067647; --paid-bg:#ecfdf3; --owe:#b54708; --err:#b42318; --err-bg:#fef3f2; --accent:#2f5bd3; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:16px/1.45 system-ui, -apple-system, Segoe UI, sans-serif; color:var(--ink); background:#e9ecf1; }
+  .wrap { max-width:900px; margin:0 auto; padding:24px 16px 48px; }
+  .mock-label { font-size:12px; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); margin-bottom:12px; }
+  .phones { display:flex; flex-wrap:wrap; gap:24px; justify-content:center; }
+  .phone { width:360px; max-width:100%; background:#fff; border-radius:28px; border:8px solid #1d2433; overflow:hidden; display:flex; flex-direction:column; min-height:700px; }
+  .cap { text-align:center; font-size:13px; color:var(--muted); margin-top:8px; }
+  .top { padding:18px 16px 10px; border-bottom:1px solid var(--line); }
+  .top h1 { font-size:18px; margin:0; }
+  .top .sub { font-size:13px; color:var(--muted); }
+  .section { font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.05em; color:var(--muted); padding:12px 16px 6px; background:#fafbfc; }
+  .section.owe { color:var(--owe); }
+  .item { display:flex; align-items:center; gap:12px; padding:12px 16px; border-bottom:1px solid var(--line); }
+  .check { width:28px; height:28px; border-radius:8px; border:2px solid #98a2b3; flex:none; display:flex; align-items:center; justify-content:center; font-weight:700; color:#fff; }
+  .check.on { background:var(--accent); border-color:var(--accent); }
+  .check.done { background:var(--paid-bg); border-color:#47cd89; color:var(--paid); }
+  .item .name { font-weight:600; }
+  .item .meta { font-size:13px; color:var(--muted); }
+  .item .amt { margin-left:auto; font-size:14px; border:1px solid var(--line); border-radius:6px; padding:3px 8px; min-width:56px; text-align:right; }
+  .item .amt.bad { border-color:var(--err); color:var(--err); background:var(--err-bg); }
+  .item.selected { background:#f5f8ff; }
+  .item .errline { font-size:12px; color:var(--err); }
+  .item.paid .name { color:#475467; }
+  .item.paid .when { margin-left:auto; font-size:12px; color:var(--muted); text-align:right; }
+  .list { flex:1; overflow:hidden; }
+  .dock { border-top:1px solid var(--line); padding:12px 16px 16px; background:#fff; box-shadow:0 -6px 16px rgba(16,24,40,.06); }
+  .dock .sum { font-size:14px; margin-bottom:8px; }
+  .dock button { width:100%; font:inherit; font-weight:600; padding:12px; border-radius:10px; border:0; background:var(--accent); color:#fff; }
+  .dock button[disabled] { background:#d0d5dd; color:#667085; }
+  .dock .err { color:var(--err); font-size:13px; margin-bottom:8px; }
+  .dock .link { text-align:center; font-size:14px; color:var(--accent); margin-top:8px; }
+  .empty { padding:40px 24px; text-align:center; color:var(--muted); }
+  .empty .big { font-size:40px; }
+  .empty b { color:var(--ink); display:block; font-size:17px; margin:8px 0 4px; }
+  .note { margin-top:28px; padding:14px 16px; border-left:3px solid var(--accent); background:#fff; border-radius:0 8px 8px 0; }
+  .note h2 { font-size:14px; margin:0 0 6px; }
+  .note p { margin:0 0 8px; color:#344054; }
+  .note p:last-child { margin-bottom:0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="mock-label">Mockup F · Roll-call checklist: tick everyone who paid, then save once</div>
+
+  <div class="phones">
+    <!-- Screen 1: ticking members during a meeting -->
+    <div>
+      <div class="phone">
+        <div class="top">
+          <h1>Who paid today?</h1>
+          <div class="sub">Riverside Running Club · 2026–27 · 5 still owe</div>
+        </div>
+        <div class="list">
+          <div class="section owe">Still owe · 5</div>
+          <div class="item selected">
+            <div class="check on">✓</div>
+            <div><div class="name">Priya Raman</div><div class="meta">Standard</div></div>
+            <div class="amt">$25</div>
+          </div>
+          <div class="item selected">
+            <div class="check on">✓</div>
+            <div><div class="name">Marcus Delgado</div><div class="meta">Standard</div></div>
+            <div class="amt">$25</div>
+          </div>
+          <div class="item selected">
+            <div class="check on">✓</div>
+            <div>
+              <div class="name">Hannah Okafor</div><div class="meta">Student</div>
+              <div class="errline">Enter an amount, like 25</div>
+            </div>
+            <div class="amt bad">$&nbsp;</div>
+          </div>
+          <div class="item">
+            <div class="check"></div>
+            <div><div class="name">Tom Becker</div><div class="meta">Standard · $25</div></div>
+          </div>
+          <div class="item">
+            <div class="check"></div>
+            <div><div class="name">Leah Nguyen</div><div class="meta">Student · $15</div></div>
+          </div>
+          <div class="section">Paid · 9</div>
+          <div class="item paid">
+            <div class="check done">✓</div>
+            <div><div class="name">Sam Whitfield</div></div>
+            <div class="when">Paid on Nov 18, 2026<br>$25</div>
+          </div>
+          <div class="item paid">
+            <div class="check done">✓</div>
+            <div><div class="name">Rosa Alvarez</div></div>
+            <div class="when">Paid on Nov 15, 2026<br>$25</div>
+          </div>
+          <div class="item paid">
+            <div class="check done">✓</div>
+            <div><div class="name">Carmen Ruiz</div></div>
+            <div class="when">Paid on Nov 12, 2026<br>$15</div>
+          </div>
+        </div>
+        <div class="dock">
+          <div class="err">Fix 1 amount before saving.</div>
+          <div class="sum"><b>3 ticked</b> · $50 so far</div>
+          <button disabled>Save 3 payments</button>
+        </div>
+      </div>
+      <div class="cap">During the meeting: an empty amount blocks the save</div>
+    </div>
+
+    <!-- Screen 2: after saving the last ones (empty state) -->
+    <div>
+      <div class="phone">
+        <div class="top">
+          <h1>Who paid today?</h1>
+          <div class="sub">Riverside Running Club · 2026–27 · 0 still owe</div>
+        </div>
+        <div class="list">
+          <div class="section owe">Still owe · 0</div>
+          <div class="empty">
+            <div class="big">🎉</div>
+            <b>Everyone has paid for 2026–27</b>
+            14 of 14 members · $310 collected
+          </div>
+          <div class="section">Paid · 14</div>
+          <div class="item paid">
+            <div class="check done">✓</div>
+            <div><div class="name">Tom Becker</div></div>
+            <div class="when">Paid on Dec 1, 2026<br>$25</div>
+          </div>
+          <div class="item paid">
+            <div class="check done">✓</div>
+            <div><div class="name">Leah Nguyen</div></div>
+            <div class="when">Paid on Dec 1, 2026<br>$15</div>
+          </div>
+        </div>
+        <div class="dock">
+          <div class="sum">Saved: 5 payments, $105, paid on Dec 1, 2026</div>
+          <button disabled>Nothing ticked</button>
+        </div>
+      </div>
+      <div class="cap">After saving the last five: the empty "Still owe" state</div>
+    </div>
+  </div>
+
+  <div class="note">
+    <h2>How the flow differs</h2>
+    <p>Phone first, and batch instead of one at a time: the treasurer ticks several members (each amount fills with the usual dues), then saves them all with one button. If any amount is invalid, or the save fails, none are saved and the ticks stay, so nothing is half-recorded.</p>
+    <h2>What this assumes about the user</h2>
+    <p>The treasurer collects cash or checks in person at a group run or meeting, phone in one hand, and wants to tick people off like a roll call rather than stop to save after each one. It also assumes they're happy to check a short summary ("3 ticked, $50 so far") before saving, and that saving several payments at once won't confuse them if one entry has a problem.</p>
+  </div>
+</div>
+</body>
+</html>

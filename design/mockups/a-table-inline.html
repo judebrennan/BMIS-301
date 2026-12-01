@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup A: Table with inline entry</title>
+<style>
+  :root { --ink:#1d2433; --muted:#667085; --line:#e4e7ec; --paid:#067647; --paid-bg:#ecfdf3; --owe:#b54708; --owe-bg:#fffaeb; --err:#b42318; --accent:#2f5bd3; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:15px/1.45 system-ui, -apple-system, Segoe UI, sans-serif; color:var(--ink); background:#f7f8fa; }
+  .wrap { max-width:980px; margin:0 auto; padding:24px 16px 48px; }
+  .mock-label { font-size:12px; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); margin-bottom:12px; }
+  .app { background:#fff; border:1px solid var(--line); border-radius:10px; overflow:hidden; }
+  header { display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between; padding:18px 20px; border-bottom:1px solid var(--line); }
+  h1 { font-size:18px; margin:0; }
+  .sub { color:var(--muted); font-size:13px; }
+  .stats { display:flex; gap:20px; font-size:14px; }
+  .stats b { font-size:20px; display:block; }
+  .toolbar { display:flex; flex-wrap:wrap; gap:8px; padding:12px 20px; border-bottom:1px solid var(--line); background:#fcfcfd; }
+  .chip { border:1px solid var(--line); border-radius:999px; padding:4px 12px; font-size:13px; background:#fff; }
+  .chip.on { background:var(--ink); color:#fff; border-color:var(--ink); }
+  .search { margin-left:auto; border:1px solid var(--line); border-radius:6px; padding:5px 10px; font-size:13px; min-width:180px; color:var(--muted); }
+  .scroll { overflow-x:auto; }
+  table { width:100%; border-collapse:collapse; min-width:640px; }
+  th { text-align:left; font-size:12px; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); padding:10px 20px; border-bottom:1px solid var(--line); }
+  td { padding:12px 20px; border-bottom:1px solid var(--line); vertical-align:middle; }
+  tr:last-child td { border-bottom:0; }
+  .pill { display:inline-block; font-size:12px; font-weight:600; padding:2px 10px; border-radius:999px; }
+  .pill.paid { color:var(--paid); background:var(--paid-bg); }
+  .pill.owe { color:var(--owe); background:var(--owe-bg); }
+  .paidon { color:var(--muted); font-size:13px; }
+  button { font:inherit; font-size:13px; border-radius:6px; padding:6px 12px; cursor:pointer; border:1px solid var(--line); background:#fff; }
+  button.primary { background:var(--accent); color:#fff; border-color:var(--accent); }
+  .inline { display:flex; gap:6px; align-items:center; flex-wrap:wrap; }
+  .inline input { width:90px; font:inherit; padding:5px 8px; border:1px solid var(--line); border-radius:6px; }
+  .inline input.bad { border-color:var(--err); outline:2px solid #fee4e2; }
+  .msg { color:var(--err); font-size:12px; width:100%; }
+  tr.editing td { background:#f5f8ff; }
+  .note { margin-top:20px; padding:14px 16px; border-left:3px solid var(--accent); background:#fff; border-radius:0 8px 8px 0; }
+  .note h2 { font-size:14px; margin:0 0 6px; }
+  .note p { margin:0; color:#344054; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="mock-label">Mockup A · Desktop table, inline amount entry</div>
+
+  <div class="app">
+    <header>
+      <div>
+        <h1>Riverside Running Club · Members</h1>
+        <div class="sub">2026–27 season dues · $25 standard, $15 student</div>
+      </div>
+      <div class="stats">
+        <div><b>9</b>Paid</div>
+        <div style="color:var(--owe)"><b>5</b>Still owe</div>
+        <div><b>$205</b>Collected</div>
+      </div>
+    </header>
+
+    <div class="toolbar">
+      <span class="chip">All (14)</span>
+      <span class="chip on">Still owe (5)</span>
+      <span class="chip">Paid (9)</span>
+      <span class="search">Search members…</span>
+    </div>
+
+    <div class="scroll">
+    <table>
+      <thead><tr><th>Member</th><th>Type</th><th>Status</th><th>Payment</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>Priya Raman</td><td>Standard</td>
+          <td><span class="pill owe">Unpaid</span></td>
+          <td><button class="primary">Mark paid</button></td>
+        </tr>
+        <tr class="editing">
+          <td>Marcus Delgado</td><td>Standard</td>
+          <td><span class="pill owe">Unpaid</span></td>
+          <td>
+            <div class="inline">
+              <span>$</span><input value="25">
+              <button class="primary">Save</button><button>Cancel</button>
+            </div>
+          </td>
+        </tr>
+        <tr class="editing">
+          <td>Hannah Okafor</td><td>Student</td>
+          <td><span class="pill owe">Unpaid</span></td>
+          <td>
+            <div class="inline">
+              <span>$</span><input class="bad" value="fifteen">
+              <button class="primary">Save</button><button>Cancel</button>
+              <div class="msg">Enter an amount, like 25</div>
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <td>Tom Becker</td><td>Standard</td>
+          <td><span class="pill owe">Unpaid</span></td>
+          <td><button class="primary">Mark paid</button></td>
+        </tr>
+        <tr>
+          <td>Leah Nguyen</td><td>Student</td>
+          <td><span class="pill owe">Unpaid</span></td>
+          <td><button class="primary">Mark paid</button></td>
+        </tr>
+        <tr>
+          <td>Sam Whitfield</td><td>Standard</td>
+          <td><span class="pill paid">Paid</span></td>
+          <td class="paidon">Paid on Nov 18, 2026 · $25</td>
+        </tr>
+        <tr>
+          <td>Carmen Ruiz</td><td>Student</td>
+          <td><span class="pill paid">Paid</span></td>
+          <td class="paidon">Paid on Nov 12, 2026 · $15</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+
+  <div class="note">
+    <h2>What this assumes about the user</h2>
+    <p>The treasurer sits at a laptop after a meeting and works through several payments in one go, so keeping the whole list on screen and entering amounts right in the row matters more than focusing on one member. They want "who still owes" as a filter and a running total, which assumes they report collection progress to someone like the club president.</p>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dues Board Mockup</title>
+<style>
+  :root { --ink:#1d2433; --muted:#667085; --line:#e4e7ec; --paid:#067647; --paid-bg:#ecfdf3; --owe:#b54708; --owe-bg:#fffaeb; --err:#b42318; --err-bg:#fef3f2; --accent:#2f5bd3; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:15px/1.45 system-ui, -apple-system, Segoe UI, sans-serif; color:var(--ink); background:#f2f4f7; }
+  .wrap { max-width:1060px; margin:0 auto; padding:24px 16px 48px; }
+  .mock-label { font-size:12px; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); margin-bottom:12px; }
+  header { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:12px; margin-bottom:16px; }
+  h1 { font-size:20px; margin:0; }
+  .sub { color:var(--muted); font-size:13px; }
+  .bar { width:260px; max-width:100%; }
+  .bar .track { height:8px; background:#e4e7ec; border-radius:99px; overflow:hidden; }
+  .bar .fill { height:100%; width:64%; background:var(--paid); }
+  .bar .txt { font-size:13px; color:var(--muted); margin-top:4px; text-align:right; }
+  .board { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  @media (max-width:700px) { .board { grid-template-columns:1fr; } }
+  .col { background:#fff; border:1px solid var(--line); border-radius:12px; padding:14px; }
+  .col h2 { font-size:14px; margin:0 0 4px; display:flex; justify-content:space-between; }
+  .col h2 .n { font-weight:700; }
+  .col.owe h2 { color:var(--owe); }
+  .col.paid h2 { color:var(--paid); }
+  .col .hint { font-size:12px; color:var(--muted); margin-bottom:12px; }
+  .card { border:1px solid var(--line); border-radius:10px; padding:10px 12px; margin-bottom:8px; display:flex; justify-content:space-between; align-items:center; gap:8px; background:#fff; }
+  .card .name { font-weight:600; }
+  .card .meta { font-size:12px; color:var(--muted); }
+  .owe .card { border-left:4px solid #fdb022; }
+  .paid .card { border-left:4px solid #47cd89; background:#fcfffd; }
+  .paid .card .when { font-size:12px; color:var(--muted); text-align:right; }
+  button { font:inherit; font-size:13px; border-radius:6px; padding:6px 10px; cursor:pointer; border:1px solid var(--line); background:#fff; }
+  button.primary { background:var(--accent); color:#fff; border-color:var(--accent); }
+  .card.open { display:block; border-color:var(--accent); box-shadow:0 0 0 3px #e0e9ff; }
+  .card.open .top { display:flex; justify-content:space-between; margin-bottom:8px; }
+  .card.open .row { display:flex; gap:6px; align-items:center; flex-wrap:wrap; }
+  .card.open input { width:80px; font:inherit; padding:5px 8px; border:1px solid var(--line); border-radius:6px; }
+  .card.fail { border-color:var(--err); box-shadow:0 0 0 3px var(--err-bg); }
+  .card .errmsg { color:var(--err); font-size:12px; margin-top:6px; }
+  .moving { opacity:.55; border-style:dashed !important; }
+  .toast { margin-top:16px; background:var(--ink); color:#fff; padding:10px 14px; border-radius:8px; font-size:14px; display:inline-block; }
+  .note { margin-top:24px; padding:14px 16px; border-left:3px solid var(--accent); background:#fff; border-radius:0 8px 8px 0; }
+  .note h2 { font-size:14px; margin:0 0 6px; }
+  .note p { margin:0 0 8px; color:#344054; }
+  .note p:last-child { margin-bottom:0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="mock-label">Mockup D · Two-column board: Still owe → Paid</div>
+
+  <header>
+    <div>
+      <h1>Riverside Running Club dues</h1>
+      <div class="sub">2026–27 season · $25 standard, $15 student</div>
+    </div>
+    <div class="bar">
+      <div class="track"><div class="fill"></div></div>
+      <div class="txt">9 of 14 paid · $205 collected · $105 to go</div>
+    </div>
+  </header>
+
+  <div class="board">
+    <section class="col owe">
+      <h2><span>Still owe</span><span class="n">5</span></h2>
+      <div class="hint">Click Paid on a card to move it across.</div>
+
+      <div class="card">
+        <div><div class="name">Priya Raman</div><div class="meta">Standard · $25</div></div>
+        <button class="primary">Paid →</button>
+      </div>
+
+      <!-- Open card: amount pre-filled with usual dues (S1-AC1) -->
+      <div class="card open">
+        <div class="top"><div><div class="name">Marcus Delgado</div><div class="meta">Standard · usual $25</div></div></div>
+        <div class="row">
+          <span>$</span><input value="25">
+          <button class="primary">Move to Paid</button><button>Cancel</button>
+        </div>
+      </div>
+
+      <!-- Save failure state (S3-AC3): stays in Still owe, amount kept -->
+      <div class="card open fail">
+        <div class="top"><div><div class="name">Hannah Okafor</div><div class="meta">Student · usual $15</div></div></div>
+        <div class="row">
+          <span>$</span><input value="15">
+          <button class="primary">Move to Paid</button><button>Cancel</button>
+        </div>
+        <div class="errmsg">Couldn't save, try again. Hannah is still in Still owe.</div>
+      </div>
+
+      <div class="card">
+        <div><div class="name">Tom Becker</div><div class="meta">Standard · $25</div></div>
+        <button class="primary">Paid →</button>
+      </div>
+      <div class="card">
+        <div><div class="name">Leah Nguyen</div><div class="meta">Student · $15</div></div>
+        <button class="primary">Paid →</button>
+      </div>
+    </section>
+
+    <section class="col paid">
+      <h2><span>Paid</span><span class="n">9</span></h2>
+      <div class="hint">Newest first. Cards here can't be moved back in v1.</div>
+
+      <div class="card"><div><div class="name">Sam Whitfield</div><div class="meta">Standard</div></div><div class="when">Paid on Nov 18, 2026<br>$25</div></div>
+      <div class="card"><div><div class="name">Rosa Alvarez</div><div class="meta">Standard</div></div><div class="when">Paid on Nov 15, 2026<br>$25</div></div>
+      <div class="card"><div><div class="name">Carmen Ruiz</div><div class="meta">Student</div></div><div class="when">Paid on Nov 12, 2026<br>$15</div></div>
+      <div class="card"><div><div class="name">Owen Murphy</div><div class="meta">Standard</div></div><div class="when">Paid on Nov 10, 2026<br>$25</div></div>
+      <div class="card"><div><div class="name">Ben Kowalski</div><div class="meta">Student</div></div><div class="when">Paid on Nov 6, 2026<br>$15</div></div>
+      <div class="card"><div><div class="name">Grace Liu</div><div class="meta">Standard</div></div><div class="when">Paid on Nov 4, 2026<br>$25</div></div>
+      <div class="card"><div><div class="name">Noah Fischer</div><div class="meta">Standard</div></div><div class="when">Paid on Nov 3, 2026<br>$25</div></div>
+      <div class="card"><div><div class="name">Aisha Bello</div><div class="meta">Standard</div></div><div class="when">Paid on Oct 29, 2026<br>$25</div></div>
+      <div class="card"><div><div class="name">Jordan Ellis</div><div class="meta">Standard</div></div><div class="when">Paid on Oct 27, 2026<br>$25</div></div>
+    </section>
+  </div>
+
+  <div class="toast">Saved: Sam Whitfield, $25, paid on Nov 18, 2026</div>
+
+  <div class="note">
+    <h2>How the flow differs</h2>
+    <p>There is no filter. Both groups are always on screen side by side, and recording a payment moves the card from the left column to the right. Empty state: when everyone has paid, the left column says "Everyone has paid for 2026–27."</p>
+    <h2>What this assumes about the user</h2>
+    <p>The treasurer thinks of dues as two piles, "still owe" and "done", and gets satisfaction from watching the left pile shrink, so the progress bar and the moving cards matter more to them than a dense table. It also assumes the club is small enough (under about 40 members) that both columns fit on one screen without scrolling far.</p>
+  </div>
+</div>
+</body>
+</html>

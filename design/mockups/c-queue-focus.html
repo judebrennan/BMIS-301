@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup C: One-at-a-time queue</title>
+<style>
+  :root { --ink:#1f2328; --muted:#656d76; --line:#d8dee4; --paid:#1a7f37; --owe:#9a6700; --err:#cf222e; --accent:#6639ba; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:15px/1.45 system-ui, -apple-system, Segoe UI, sans-serif; color:var(--ink); background:#f6f5f2; }
+  .wrap { max-width:1000px; margin:0 auto; padding:24px 16px 48px; }
+  .mock-label { font-size:12px; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); margin-bottom:12px; }
+  .app { display:grid; grid-template-columns:260px 1fr; background:#fff; border:1px solid var(--line); border-radius:10px; overflow:hidden; min-height:460px; }
+  @media (max-width:720px) { .app { grid-template-columns:1fr; } .side { border-right:0; border-bottom:1px solid var(--line); } }
+  .side { border-right:1px solid var(--line); background:#fbfaf8; padding:16px 0; }
+  .side h2 { font-size:12px; text-transform:uppercase; letter-spacing:.05em; color:var(--muted); margin:0 16px 8px; }
+  .q { display:flex; justify-content:space-between; padding:8px 16px; font-size:14px; }
+  .q.cur { background:#f3efff; border-left:3px solid var(--accent); padding-left:13px; font-weight:600; }
+  .q .s { font-size:12px; color:var(--muted); }
+  .q.done { color:var(--muted); }
+  .q.done .s { color:var(--paid); }
+  .main { padding:28px 32px; }
+  .step { font-size:13px; color:var(--muted); }
+  .bar { display:flex; gap:4px; margin:8px 0 28px; }
+  .bar i { flex:1; height:6px; border-radius:3px; background:#e8e4f5; }
+  .bar i.d { background:var(--accent); }
+  .who { font-size:28px; font-weight:700; margin:0; }
+  .who-meta { color:var(--muted); margin-bottom:24px; }
+  label { display:block; font-weight:600; margin-bottom:6px; }
+  .field { display:flex; align-items:center; gap:8px; max-width:280px; border:2px solid var(--err); border-radius:8px; padding:10px 12px; font-size:22px; }
+  .field span { color:var(--muted); }
+  .err { color:var(--err); margin:8px 0 20px; font-size:14px; }
+  .actions { display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+  button { font:inherit; border-radius:8px; padding:10px 18px; border:1px solid var(--line); background:#fff; cursor:pointer; }
+  button.primary { background:var(--accent); color:#fff; border-color:var(--accent); font-weight:600; }
+  kbd { font:12px ui-monospace, monospace; border:1px solid var(--line); border-bottom-width:2px; border-radius:4px; padding:1px 5px; background:#fff; color:var(--muted); }
+  .hint { font-size:13px; color:var(--muted); margin-top:18px; }
+  .last { margin-top:32px; padding:12px 14px; border:1px solid #c6e7cf; background:#f0fbf3; border-radius:8px; font-size:14px; }
+  .last b { color:var(--paid); }
+  .note { margin-top:20px; padding:14px 16px; border-left:3px solid var(--accent); background:#fff; border-radius:0 8px 8px 0; }
+  .note h2 { font-size:14px; margin:0 0 6px; }
+  .note p { margin:0; color:#3d444d; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="mock-label">Mockup C · Work through unpaid members one at a time</div>
+
+  <div class="app">
+    <aside class="side">
+      <h2>Unpaid queue · 3 left</h2>
+      <div class="q done"><span>Priya Raman</span><span class="s">Paid on Nov 24</span></div>
+      <div class="q done"><span>Marcus Delgado</span><span class="s">Paid on Nov 24</span></div>
+      <div class="q cur"><span>Hannah Okafor</span><span class="s">Student</span></div>
+      <div class="q"><span>Tom Becker</span><span class="s">Standard</span></div>
+      <div class="q"><span>Leah Nguyen</span><span class="s">Student</span></div>
+      <h2 style="margin-top:20px">Already paid · 9</h2>
+      <div class="q done"><span>Sam Whitfield</span><span class="s">Paid on Nov 18</span></div>
+      <div class="q done"><span>Carmen Ruiz</span><span class="s">Paid on Nov 12</span></div>
+      <div class="q done"><span>+ 7 more</span><span class="s"></span></div>
+    </aside>
+
+    <section class="main">
+      <div class="step">Member 3 of 5 unpaid · 2026–27 dues</div>
+      <div class="bar"><i class="d"></i><i class="d"></i><i class="d"></i><i></i><i></i></div>
+
+      <h1 class="who">Hannah Okafor</h1>
+      <div class="who-meta">Student member · joined Sep 2025 · last year paid $15 on Oct 3, 2025</div>
+
+      <label for="amt">Amount received</label>
+      <div class="field"><span>$</span>15.oo</div>
+      <div class="err">Enter an amount, like 25</div>
+
+      <div class="actions">
+        <button class="primary">Mark paid &amp; next</button>
+        <button>Skip, still owes</button>
+        <button>Stop</button>
+      </div>
+      <div class="hint"><kbd>Enter</kbd> mark paid &amp; next · <kbd>S</kbd> skip · <kbd>Esc</kbd> stop · date recorded as today, Nov 24, 2026</div>
+
+      <div class="last">Just saved: <b>Marcus Delgado</b>, $25, paid on Nov 24, 2026. <u>Undo</u></div>
+    </section>
+  </div>
+
+  <div class="note">
+    <h2>What this assumes about the user</h2>
+    <p>The treasurer sits down with a bank or Venmo statement and goes through the unpaid members in order, so the screen shows one member at a time and only the next decision: did this person pay, and how much. It assumes the hard part is staying in rhythm across a batch without losing their place, and that an undo for the last save is worth more than seeing the whole club at once.</p>
+  </div>
+</div>
+</body>
+</html>

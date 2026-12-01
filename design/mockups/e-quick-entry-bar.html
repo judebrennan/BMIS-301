@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quick Entry Mockup</title>
+<style>
+  :root { --ink:#1d2433; --muted:#667085; --line:#e4e7ec; --paid:#067647; --owe:#b54708; --owe-bg:#fffaeb; --err:#b42318; --err-bg:#fef3f2; --accent:#2f5bd3; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:15px/1.45 system-ui, -apple-system, Segoe UI, sans-serif; color:var(--ink); background:#f7f8fa; }
+  .wrap { max-width:820px; margin:0 auto; padding:24px 16px 48px; }
+  .mock-label { font-size:12px; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); margin-bottom:12px; }
+  h1 { font-size:20px; margin:0 0 2px; }
+  .sub { color:var(--muted); font-size:13px; margin-bottom:16px; }
+  .entry { background:#fff; border:2px solid var(--accent); border-radius:12px; padding:16px; }
+  .entry label { font-size:12px; font-weight:600; color:var(--muted); text-transform:uppercase; letter-spacing:.04em; display:block; margin-bottom:4px; }
+  .fields { display:grid; grid-template-columns:1fr 120px auto; gap:10px; align-items:end; }
+  @media (max-width:560px) { .fields { grid-template-columns:1fr 1fr; } .fields .go { grid-column:1 / -1; } }
+  .field { position:relative; }
+  .box { border:1px solid var(--line); border-radius:8px; padding:9px 12px; font-size:16px; background:#fff; min-height:42px; }
+  .box.bad { border-color:var(--err); outline:3px solid var(--err-bg); }
+  .caret { border-left:2px solid var(--ink); margin-left:1px; }
+  .suggest { position:absolute; left:0; right:0; top:100%; margin-top:4px; background:#fff; border:1px solid var(--line); border-radius:8px; box-shadow:0 8px 24px rgba(16,24,40,.12); z-index:2; overflow:hidden; }
+  .suggest div { padding:8px 12px; display:flex; justify-content:space-between; font-size:14px; }
+  .suggest div.on { background:#eef3ff; }
+  .suggest .meta { color:var(--muted); font-size:13px; }
+  .suggest .done { color:var(--muted); }
+  button { font:inherit; border-radius:8px; padding:10px 18px; cursor:pointer; border:1px solid var(--accent); background:var(--accent); color:#fff; font-weight:600; }
+  .err { color:var(--err); font-size:13px; margin-top:6px; }
+  .kbd { font-size:12px; color:var(--muted); margin-top:10px; }
+  .kbd b { border:1px solid var(--line); border-bottom-width:2px; border-radius:4px; padding:0 5px; font-weight:500; background:#fcfcfd; }
+  .saved { margin-top:12px; padding:10px 14px; border-radius:8px; background:#ecfdf3; color:var(--paid); font-size:14px; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:28px; }
+  @media (max-width:640px) { .grid { grid-template-columns:1fr; } }
+  .panel h2 { font-size:14px; margin:0 0 8px; }
+  .panel.owe h2 { color:var(--owe); }
+  ul { list-style:none; margin:0; padding:0; background:#fff; border:1px solid var(--line); border-radius:10px; }
+  li { padding:8px 12px; border-bottom:1px solid var(--line); display:flex; justify-content:space-between; font-size:14px; }
+  li:last-child { border-bottom:0; }
+  li .meta { color:var(--muted); font-size:13px; }
+  .owe li { background:var(--owe-bg); }
+  .other-states { margin-top:28px; }
+  .other-states h2 { font-size:13px; text-transform:uppercase; letter-spacing:.05em; color:var(--muted); margin:0 0 8px; }
+  .banner { background:var(--err-bg); border:1px solid #fecdca; color:var(--err); border-radius:10px; padding:12px 14px; font-size:14px; }
+  .note { margin-top:24px; padding:14px 16px; border-left:3px solid var(--accent); background:#fff; border-radius:0 8px 8px 0; }
+  .note h2 { font-size:14px; margin:0 0 6px; }
+  .note p { margin:0 0 8px; color:#344054; }
+  .note p:last-child { margin-bottom:0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="mock-label">Mockup E · Quick-entry bar: type a name, record, repeat</div>
+
+  <h1>Record a dues payment</h1>
+  <div class="sub">Riverside Running Club · 2026–27 season · <b style="color:var(--owe)">4 still owe</b> · $230 collected</div>
+
+  <div class="entry">
+    <div class="fields">
+      <div class="field">
+        <label>Who paid?</label>
+        <div class="box">Ha<span class="caret"></span></div>
+        <div class="suggest">
+          <div class="on"><span>Hannah Okafor</span><span class="meta">Student · owes $15</span></div>        </div>
+      </div>
+      <div class="field">
+        <label>Amount</label>
+        <div class="box bad">$ 0</div>
+      </div>
+      <div class="go"><button>Record payment</button></div>
+    </div>
+    <div class="err">Enter an amount, like 25. Hannah is still unpaid.</div>
+    <div class="kbd">Type a name, <b>↓</b> <b>Enter</b> to pick · amount fills with usual dues · <b>Enter</b> to record · <b>Esc</b> to clear</div>
+  </div>
+
+  <div class="saved">Saved: Marcus Delgado, $25, paid on Dec 1, 2026</div>
+
+  <div class="grid">
+    <section class="panel owe">
+      <h2>Still owe (4)</h2>
+      <ul>
+        <li><span>Priya Raman</span><span class="meta">Standard · $25</span></li>
+        <li><span>Hannah Okafor</span><span class="meta">Student · $15</span></li>
+        <li><span>Tom Becker</span><span class="meta">Standard · $25</span></li>
+        <li><span>Leah Nguyen</span><span class="meta">Student · $15</span></li>
+      </ul>
+    </section>
+    <section class="panel">
+      <h2>Recently recorded</h2>
+      <ul>
+        <li><span>Marcus Delgado</span><span class="meta">$25 · Dec 1, 2026</span></li>
+        <li><span>Sam Whitfield</span><span class="meta">$25 · Nov 18, 2026</span></li>
+        <li><span>Rosa Alvarez</span><span class="meta">$25 · Nov 15, 2026</span></li>
+        <li><span>Carmen Ruiz</span><span class="meta">$15 · Nov 12, 2026</span></li>
+        <li><span>Owen Murphy</span><span class="meta">$25 · Nov 10, 2026</span></li>
+        <li style="justify-content:center"><span class="meta">Show all 10 paid</span></li>
+      </ul>
+    </section>
+  </div>
+
+  <div class="other-states">
+    <h2>Other state: the name is already paid (S1-AC3)</h2>
+    <div class="banner">Sam Whitfield already paid on Nov 18, 2026 ($25). Nothing to record.</div>
+  </div>
+
+  <div class="note">
+    <h2>How the flow differs</h2>
+    <p>The treasurer doesn't browse the list to find a member. They start typing a name in one box, pick from suggestions, and press Enter, so the lists below are only for reference. This departs from S1's wording "from the member list", so choosing it would mean rewording S1.</p>
+    <h2>What this assumes about the user</h2>
+    <p>The treasurer already knows who paid before opening the app, for example from a Venmo notification or cash handed over at a run, so searching by name is faster than scanning 14 rows. It also assumes they are comfortable at a keyboard and usually record one payment at a time as it arrives, not a batch after a meeting.</p>
+  </div>
+</div>
+</body>
+</html>
